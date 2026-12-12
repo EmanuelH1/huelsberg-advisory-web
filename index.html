@@ -99,6 +99,23 @@ h2{font:500 clamp(2rem,3.8vw,3rem)/1.1 var(--serif);letter-spacing:-.005em;text-
 .fb{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding-top:22px;border-top:1px solid #B9C4D0;font-size:.85rem;color:var(--mid)}
 .fl{display:inline-flex;align-items:center;gap:12px}.fl .lg{height:28px}
 @media(max-width:820px){#kontakt .g{grid-template-columns:1fr}}
+
+#anfrage{padding:clamp(56px,7vw,96px) 0;background:var(--soft)}
+#anfrage .g2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px)}
+#anfrage h2{font-size:clamp(2rem,4vw,3rem);max-width:14ch}
+#anfrage .intro p{color:var(--mid);max-width:38ch;margin-top:16px}
+#oform{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+#oform label{display:grid;gap:6px;font-size:.85rem;color:var(--mid)}
+#oform .f{grid-column:1/-1}
+#oform input,#oform select,#oform textarea{font:400 1rem/1.4 var(--sans);color:var(--ink);background:#fff;border:1px solid #B9C4D0;border-radius:0;padding:13px 14px;width:100%;box-sizing:border-box}
+#oform input:focus,#oform select:focus,#oform textarea:focus{outline:2px solid var(--acc);outline-offset:0}
+#oform textarea{min-height:110px;resize:vertical}
+#oform .chk{display:flex;gap:10px;align-items:flex-start;font-size:.85rem;color:var(--mid);line-height:1.5}
+#oform .chk input{width:auto;margin-top:4px}
+#oform button{font:500 .9rem/1 var(--sans);cursor:pointer;justify-self:start}
+#oform .hp{position:absolute;left:-9999px}
+#ok{display:none;grid-column:1/-1;padding:18px;background:#fff;border-left:3px solid var(--ink)}
+@media(max-width:820px){#anfrage .g2{grid-template-columns:1fr}#oform{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -136,7 +153,7 @@ h2{font:500 clamp(2rem,3.8vw,3rem)/1.1 var(--serif);letter-spacing:-.005em;text-
   <div class="hl">
     <h1>Structuring real estate capital the right way.</h1>
     <p>Hülsberg Advisory advises owners, investors and family offices on acquisitions and sales and on financing. Owner-led, discreet, with transparent numbers.</p>
-    <div class="ac"><a class="btn" href="#kontakt">Confidential enquiry</a><a class="lnk" href="#leistungen">View services</a></div>
+    <div class="ac"><a class="btn" href="#anfrage">Confidential enquiry</a><a class="lnk" href="#leistungen">View services</a></div>
   </div>
 </div></div></section>
 
@@ -193,6 +210,26 @@ h2{font:500 clamp(2rem,3.8vw,3rem)/1.1 var(--serif);letter-spacing:-.005em;text-
     <p>Based in West Germany, he works on mandates across Germany. Asset data, names and terms remain confidential and are only shared after your approval and a confidentiality agreement.</p>
   </div>
 </div></div></section>
+
+<section id="anfrage"><div class="w"><div class="g2">
+  <div class="intro"><h2>Off-market investment enquiry.</h2><p>Qualified investors, family offices and funds can register their acquisition criteria. Matching off-market opportunities are shared personally and only after a confidentiality agreement.</p></div>
+  <form id="oform" name="offmarket-enquiry" method="POST" action="/danke.html" data-netlify="true" netlify-honeypot="website">
+    <input type="hidden" name="form-name" value="offmarket-enquiry">
+    <p class="hp"><label>Leave empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
+    <label>Name<input name="name" required autocomplete="name"></label>
+    <label>Company<input name="company" autocomplete="organization"></label>
+    <label>Email<input type="email" name="email" required autocomplete="email"></label>
+    <label>Phone (optional)<input type="tel" name="phone" autocomplete="tel"></label>
+    <label>I am a<select name="role" required><option value="">Please select</option><option>Private investor</option><option>Family office</option><option>Fund / institutional investor</option><option>Developer / operator</option><option>Other</option></select></label>
+    <label>Asset class<select name="asset_class" required><option value="">Please select</option><option>Residential portfolio</option><option>Multifamily</option><option>Office</option><option>Retail</option><option>Logistics / industrial</option><option>Mixed-use</option><option>Hotel / special use</option><option>Development / land</option><option>Open</option></select></label>
+    <label>Target region<input name="region" placeholder="e.g. NRW, Germany-wide"></label>
+    <label>Investment volume<select name="volume" required><option value="">Please select</option><option>Up to €5m</option><option>€5–15m</option><option>€15–50m</option><option>Above €50m</option></select></label>
+    <label class="f">Criteria and comments<textarea name="message" placeholder="Yield target, financing, timing, exclusions"></textarea></label>
+    <label class="chk f"><input type="checkbox" name="consent" required><span>I consent to my data being processed to handle this enquiry. See the <a href="/datenschutz.html">privacy policy</a> (German).</span></label>
+    <button class="btn" type="submit">Send enquiry</button>
+    <div id="ok" role="status">Thank you. Your enquiry has been received and will be answered personally.</div>
+  </form>
+</div></div></section>
 </main>
 
 <footer id="kontakt"><div class="w">
@@ -214,6 +251,9 @@ document.querySelectorAll('.cp').forEach(function(b){b.addEventListener('click',
 function done(){b.textContent='Copied';setTimeout(function(){b.textContent=o},1600)}
 function fb(){var r=document.createRange(),s=window.getSelection();r.selectNodeContents(b.parentNode.firstChild);s.removeAllRanges();s.addRange(r)}
 if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,fb);else fb()})});
+
+(function(){var f=document.getElementById('oform');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');b.disabled=true;
+fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()}).then(function(r){if(!r.ok)throw 0;f.querySelectorAll('label,button').forEach(function(x){x.style.display='none'});document.getElementById('ok').style.display='block'}).catch(function(){b.disabled=false;alert('Sending failed. Please email info@huelsberg-advisory.com.')})})})();
 </script>
 </body>
 </html>
