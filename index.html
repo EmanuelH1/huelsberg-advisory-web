@@ -7,11 +7,11 @@
 <meta name="claude:search" content="Light, calm company website of the real estate advisory Hülsberg Advisory (Emanuel Hülsberg, Vreden, Germany) covering Real Estate Investments and Real Estate Debt Advisory, plus Restructuring. White background, navy type, serif headlines, contact details.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Frank+Ruhl+Libre:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Sans+Hebrew:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* Hell: weißer Grund, Navy nur für Schrift, Logo und einen Button. Wenige Elemente, viel Luft, Fließtext statt Kacheln. */
 :root { color-scheme: light; --bg:#fff; --soft:#F2F4F6; --pale:#DDE4EB; --ink:#10203A; --mid:#4B5A6D; --rule:#D5DBE1; --acc:#3F5877;
-  --serif:"Cormorant Garamond","Iowan Old Style","Palatino Linotype",Georgia,serif; --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif; }
+  --serif:"Cormorant Garamond","Frank Ruhl Libre","Iowan Old Style","Palatino Linotype",Georgia,serif; --sans:"IBM Plex Sans","IBM Plex Sans Hebrew",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif; }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -113,9 +113,25 @@ h2{font:500 clamp(2rem,3.8vw,3rem)/1.1 var(--serif);letter-spacing:-.005em;text-
 #oform .chk{display:flex;gap:10px;align-items:flex-start;font-size:.85rem;color:var(--mid);line-height:1.5}
 #oform .chk input{width:auto;margin-top:4px}
 #oform button{font:500 .9rem/1 var(--sans);cursor:pointer;justify-self:start}
-#oform .hp{position:absolute;left:-9999px}
+#oform .hp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0;padding:0;border:0}
 #ok{display:none;grid-column:1/-1;padding:18px;background:#fff;border-left:3px solid var(--ink)}
 @media(max-width:820px){#anfrage .g2{grid-template-columns:1fr}#oform{grid-template-columns:1fr}}
+
+/* Sprachumschalter */
+.lang{position:relative}
+.lang>button{font:500 .78rem/1 var(--sans);letter-spacing:.08em;background:none;border:1px solid var(--rule);color:var(--ink);padding:9px 11px;cursor:pointer}
+.lang>button:hover{border-color:var(--ink)}
+.lang ul{position:absolute;inset-inline-end:0;top:calc(100% + 8px);background:#fff;border:1px solid var(--rule);min-width:160px;margin:0;padding:6px 0;box-shadow:0 10px 28px rgba(16,32,58,.10);z-index:40}
+.lang ul[hidden]{display:none}
+.lang li button{display:block;width:100%;text-align:start;background:none;border:0;padding:10px 16px;font:400 .95rem/1.2 var(--sans);color:var(--ink);cursor:pointer}
+.lang li button:hover,.lang li button[aria-current=true]{background:var(--soft)}
+/* Hebräisch (rechts nach links) */
+html[dir=rtl] .li .v a[href^=tel],html[dir=rtl] .li .v a[href^=mailto]{direction:ltr;unicode-bidi:isolate}
+html[dir=rtl] .wm b{letter-spacing:.28em}
+.nav a{white-space:nowrap}
+html[dir=rtl] .li bdi,html[dir=rtl] .li .v a{text-align:right}
+html[dir=rtl] #oform .chk input{margin-inline-start:0}
+@media(max-width:560px){.mark{gap:10px}.wm b{font-size:.78rem;letter-spacing:.13em}.nav{gap:12px}.lang>button{padding:8px 9px}}
 
 /* Mobile-Feinschliff (iPhone) */
 @media(max-width:560px){
@@ -185,7 +201,7 @@ h2{font:500 clamp(2rem,3.8vw,3rem)/1.1 var(--serif);letter-spacing:-.005em;text-
 </svg>
 <header class="top" id="top"><div class="w"><div class="bar">
   <a class="mark" href="#top" aria-label="Hülsberg Advisory"><svg class="lg" viewBox="50 60 840 740" aria-hidden="true"><use href="#lg"/></svg><span class="wm"><b>Hülsberg Advisory</b><i>Real Estate Investment &amp; Debt</i></span></a>
-  <nav class="nav" aria-label="Main navigation"><a href="#leistungen">Services</a><a href="#partners">Financing partners</a><a href="#vorgehen">Approach</a><a href="#person">Contact person</a><a class="k" href="#kontakt">Contact</a></nav>
+  <nav class="nav" aria-label="Main navigation"><a href="#leistungen">Services</a><a href="#partners">Financing partners</a><a href="#vorgehen">Approach</a><a href="#person">Contact person</a><a class="k" href="#kontakt">Contact</a><div class="lang"><button type="button" id="lb" aria-haspopup="true" aria-expanded="false" aria-label="Language">EN</button><ul id="ll" hidden></ul></div></nav>
 </div></div></header>
 
 <section class="hero"><div class="w"><div class="hg">
@@ -278,16 +294,16 @@ h2{font:500 clamp(2rem,3.8vw,3rem)/1.1 var(--serif);letter-spacing:-.005em;text-
       <div><span class="k">Contact person</span><span class="v">Emanuel Hülsberg, Director</span></div>
       <div><span class="k">Email</span><span class="v"><a href="mailto:info@huelsberg-advisory.com">info@huelsberg-advisory.com</a><button class="cp" type="button" data-copy="info@huelsberg-advisory.com">Copy</button></span></div>
       <div><span class="k">Mobile</span><span class="v"><a href="tel:+491704053451">+49 170 4053451</a><button class="cp" type="button" data-copy="+49 170 4053451">Copy</button></span></div>
-      <div><span class="k">Web</span><span class="v">huelsberg-advisory.com</span></div>
-      <div><span class="k">Address</span><span class="v">Up de Bookholt 23, 48691 Vreden</span></div>
+      <div><span class="k">Web</span><span class="v"><bdi dir="ltr">huelsberg-advisory.com</bdi></span></div>
+      <div><span class="k">Address</span><span class="v"><bdi dir="ltr">Up de Bookholt 23, 48691 Vreden</bdi></span></div>
     </div>
   </div>
-  <div class="fb"><span class="fl"><svg class="lg" viewBox="50 60 840 740" aria-hidden="true"><use href="#lg"/></svg>© 2026 Hülsberg Advisory</span><span class="fl"><a href="/impressum.html">Imprint</a> · <a href="/datenschutz.html">Privacy</a></span></div>
+  <div class="fb"><span class="fl"><svg class="lg" viewBox="50 60 840 740" aria-hidden="true"><use href="#lg"/></svg><bdi dir="ltr">© 2026 Hülsberg Advisory</bdi></span><span class="fl"><a href="/impressum.html">Imprint</a> · <a href="/datenschutz.html">Privacy</a></span></div>
 </div></footer>
 
 <script>
-document.querySelectorAll('.cp').forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-copy'),o=b.textContent;
-function done(){b.textContent='Copied';setTimeout(function(){b.textContent=o},1600)}
+document.querySelectorAll('.cp').forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-copy'),tn=b.firstChild,T=function(x){return window.__t?window.__t(x):x};
+function done(){tn.nodeValue=T('Copied');setTimeout(function(){tn.nodeValue=T('Copy')},1600)}
 function fb(){var r=document.createRange(),s=window.getSelection();r.selectNodeContents(b.parentNode.firstChild);s.removeAllRanges();s.addRange(r)}
 if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,fb);else fb()})});
 
@@ -295,7 +311,8 @@ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeT
 var d=new URLSearchParams(new FormData(f)).toString(),H={'Content-Type':'application/x-www-form-urlencoded'},U='https://script.google.com/macros/s/AKfycbyTWUn9sPEojmePFADZ6levLaQw2PgS7sw-EiipECiA31HeV_LYi17eKutLVJokpo_H/exec';
 var a=fetch(U,{method:'POST',mode:'no-cors',headers:H,body:d}).then(function(){return 1},function(){return 0});
 var n=Promise.resolve(0);
-Promise.all([a,n]).then(function(r){if(!(r[0]||r[1])){b.disabled=false;alert('Sending failed. Please email info@huelsberg-advisory.com.');return}f.querySelectorAll('label,button').forEach(function(x){x.style.display='none'});document.getElementById('ok').style.display='block'})})})();
+Promise.all([a,n]).then(function(r){if(!(r[0]||r[1])){b.disabled=false;alert(window.__t?window.__t('Sending failed. Please email info@huelsberg-advisory.com.'):'Sending failed. Please email info@huelsberg-advisory.com.');return}f.querySelectorAll('label,button').forEach(function(x){x.style.display='none'});document.getElementById('ok').style.display='block'})})})();
 </script>
+<script src="/i18n.js"></script>
 </body>
 </html>
