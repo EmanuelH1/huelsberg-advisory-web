@@ -294,7 +294,7 @@ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeT
 (function(){var f=document.getElementById('oform');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');b.disabled=true;
 var d=new URLSearchParams(new FormData(f)).toString(),H={'Content-Type':'application/x-www-form-urlencoded'},U='https://script.google.com/macros/s/AKfycbyTWUn9sPEojmePFADZ6levLaQw2PgS7sw-EiipECiA31HeV_LYi17eKutLVJokpo_H/exec';
 var a=fetch(U,{method:'POST',mode:'no-cors',headers:H,body:d}).then(function(){return 1},function(){return 0});
-var n=fetch('/',{method:'POST',headers:H,body:d}).then(function(r){return r.ok?1:0},function(){return 0});
+var n=Promise.resolve(0);
 Promise.all([a,n]).then(function(r){if(!(r[0]||r[1])){b.disabled=false;alert('Sending failed. Please email info@huelsberg-advisory.com.');return}f.querySelectorAll('label,button').forEach(function(x){x.style.display='none'});document.getElementById('ok').style.display='block'})})})();
 </script>
 </body>
