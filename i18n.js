@@ -97,6 +97,10 @@
     'Imprint': { de: 'Impressum', fr: 'Mentions légales (Impressum)', es: 'Aviso legal (Impressum)', el: 'Impressum (νομικές πληροφορίες)', he: 'Impressum (פרטי המפעיל)' },
     'Privacy': { de: 'Datenschutz', fr: 'Confidentialité', es: 'Privacidad', el: 'Απόρρητο', he: 'פרטיות' },
     'Sending failed. Please email info@huelsberg-advisory.com.': { de: 'Senden fehlgeschlagen. Bitte schreiben Sie an ' + EM + '.', fr: 'L’envoi a échoué. Veuillez écrire à ' + EM + '.', es: 'El envío ha fallado. Escriba a ' + EM + '.', el: 'Η αποστολή απέτυχε. Στείλτε email στο ' + EM + '.', he: 'השליחה נכשלה. אנא כתבו אל ' + EM + '.' },
+    'Quick message': { de: 'Kurznachricht', fr: 'Message rapide', es: 'Mensaje rápido', el: 'Γρήγορο μήνυμα', he: 'הודעה קצרה' },
+    'Message': { de: 'Nachricht', fr: 'Message', es: 'Mensaje', el: 'Μήνυμα', he: 'הודעה' },
+    'Send message': { de: 'Nachricht senden', fr: 'Envoyer le message', es: 'Enviar mensaje', el: 'Αποστολή μηνύματος', he: 'שליחת ההודעה' },
+    'Thank you. Your message has been received.': { de: 'Vielen Dank. Ihre Nachricht ist eingegangen.', fr: 'Merci. Votre message a bien été reçu.', es: 'Gracias. Hemos recibido su mensaje.', el: 'Ευχαριστούμε. Το μήνυμά σας ελήφθη.', he: 'תודה. הודעתך התקבלה.' },
     '__desc': { de: 'Hülsberg Advisory – Real Estate Investments und Immobilienfinanzierung (Debt Advisory) sowie Restrukturierung. Vreden, Deutschland.', fr: 'Hülsberg Advisory – investissements immobiliers, conseil en financement immobilier et restructuration. Vreden, Allemagne.', es: 'Hülsberg Advisory – inversiones inmobiliarias, asesoramiento en financiación inmobiliaria y reestructuración. Vreden, Alemania.', el: 'Hülsberg Advisory – επενδύσεις σε ακίνητα, συμβουλευτική χρηματοδότησης ακινήτων και αναδιάρθρωση. Vreden, Γερμανία.', he: 'Hülsberg Advisory – השקעות נדל״ן, ייעוץ למימון נדל״ן וארגון מחדש. Vreden, גרמניה.' }
   };
 
